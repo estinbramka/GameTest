@@ -15,7 +15,8 @@ namespace app {
     void Scene::setupModels()
     {
         loadModel("RoadTiles/GLB/terrain-grass.glb", "terrain-grass");
-        loadModel("RoadTiles/GLB/terrain-road.glb", "terrain-road");
+		loadModel("RoadTiles/GLB/terrain-road.glb", "terrain-road");
+		loadModel("RoadTiles/GLB/tree.glb", "tree");
     }
 
 	Model Scene::loadModel(std::string path, std::string modelName)
@@ -45,9 +46,9 @@ namespace app {
 
 	void Scene::drawScene(int playerPos)
 	{
-		int roadLength = 50;
-		int grassLength = 10;
-		for (int i = playerPos-10; i < playerPos+roadLength; i++)
+		int roadLength = 10;
+		int grassLength = 7;
+		for (int i = playerPos-2; i < playerPos+roadLength; i++)
 		{
 			drawModel(getModel("terrain-road"), i, 0);
 			for (int j = 1; j < grassLength; j++)
@@ -57,14 +58,18 @@ namespace app {
 			for (int j = -1; j > -grassLength; j--)
 			{
 				drawModel(getModel("terrain-grass"), i, j);
+				if (rand() % 2 == 0)
+				{
+					DrawModel(getModel("tree"), {(float)i, 0.15, (float)j}, 1.0f, {200, 200, 200, 255});
+				}
 			}
 		}
-		DrawGrid(100, 1.0f);
+		//DrawGrid(100, 1.0f);
 	}
 
     void Scene::update()
     {
-        ClearBackground(RAYWHITE);
+        ClearBackground(SKYBLUE);
 
 		drawScene(0);
     }
