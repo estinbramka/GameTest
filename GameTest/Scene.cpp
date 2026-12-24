@@ -45,18 +45,16 @@ namespace app {
 
 	void Scene::drawScene(int playerPos)
 	{
-		int roadLength = 100;
-		int grassLength = 20;
-		for (int i = playerPos-roadLength; i < playerPos+roadLength; i++)
+		int roadLength = 50;
+		int grassLength = 10;
+		for (int i = playerPos-10; i < playerPos+roadLength; i++)
 		{
 			drawModel(getModel("terrain-road"), i, 0);
-			drawModel(getModel("terrain-road"), i, -1);
-			drawModel(getModel("terrain-road"), i, 1);
-			for (int j = 2; j < grassLength; j++)
+			for (int j = 1; j < grassLength; j++)
 			{
 				drawModel(getModel("terrain-grass"), i, j);
 			}
-			for (int j = -2; j > -grassLength; j--)
+			for (int j = -1; j > -grassLength; j--)
 			{
 				drawModel(getModel("terrain-grass"), i, j);
 			}
