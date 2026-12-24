@@ -1,4 +1,4 @@
-#include "raylib.h"
+﻿#include "raylib.h"
 #include <iostream>
 #include "Camera.hpp"
 #include "Scene.hpp"
@@ -10,6 +10,7 @@ int main(void)
     app::SystemConfig systemConfig(&camera.getCamera());
     app::Scene scene;
 	systemConfig.setupWindow();
+	scene.setupModels();
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
