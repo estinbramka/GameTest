@@ -5,6 +5,23 @@ namespace app {
     {
         assetsPath = GetApplicationDirectory();
         assetsPath = assetsPath + "../../Assets/";
+		for (int i = 0; i < treeMap.size(); i++)
+		{
+			for (int j = 0; j < treeMap[i].size(); j++)
+			{
+				if (rand() % 2 == 0) {
+					treeMap[i][j] = true;
+				}
+				else
+				{
+					treeMap[i][j] = false;
+				}
+				if (j == grassSideLength - 1)
+				{
+					treeMap[i][j] = false;
+				}
+			}
+		}
     }
 
     Scene::~Scene()
@@ -44,33 +61,75 @@ namespace app {
 		DrawModel(model, position, scale, WHITE);
 	}
 
-	void Scene::drawScene(int playerPos)
+	void Scene::drawGround(int playerPos)
 	{
-		int roadLength = 10;
-		int grassLength = 7;
-		for (int i = playerPos-2; i < playerPos+roadLength; i++)
+		for (int i = playerPos-roadBehindLength; i < playerPos+roadAheadLength; i++)
 		{
 			drawModel(getModel("terrain-road"), i, 0);
-			for (int j = 1; j < grassLength; j++)
+			for (int j = 1; j < grassSideLength; j++)
 			{
 				drawModel(getModel("terrain-grass"), i, j);
 			}
-			for (int j = -1; j > -grassLength; j--)
+			for (int j = -1; j > -grassSideLength; j--)
 			{
 				drawModel(getModel("terrain-grass"), i, j);
-				if (rand() % 2 == 0)
-				{
-					DrawModel(getModel("tree"), {(float)i, 0.15, (float)j}, 1.0f, {200, 200, 200, 255});
-				}
 			}
 		}
 		//DrawGrid(100, 1.0f);
+	}
+
+	void Scene::drawTrees(int playerPos) 
+	{
+		if (playerPos != lastPlayerPos)
+		{
+			lastPlayerPos = playerPos;
+			for (int i = 1; i < treeMap.size(); i++)
+			{
+				for (int j = 0; j < treeMap[i].size(); j++)
+				{
+					treeMap[i - 1][j] = treeMap[i][j];
+				}
+			}
+			for (int j = 0; j < treeMap[treeMap.size() - 1].size(); j++)
+			{
+				if (rand() % 2 == 0) {
+					treeMap[treeMap.size() - 1][j] = true;
+				}
+				else
+				{
+					treeMap[treeMap.size() - 1][j] = false;
+				}
+				if (j == grassSideLength - 1)
+				{
+					treeMap[treeMap.size() - 1][j] = false;
+				}
+			}
+		}
+		for (int i = 0; i < treeMap.size(); i++)
+		{
+			for (int j = 0; j < treeMap[i].size(); j++)
+			{
+				if (treeMap[i][j])
+				{
+					int treePosX = i - roadBehindLength + playerPos;
+					int treePosY = j - grassSideLength + 1;
+					DrawModel(getModel("tree"), { (float)treePosX, 0.15, (float)treePosY }, 1.0f, { 200, 200, 200, 255 });
+				}
+			}
+		}
 	}
 
     void Scene::update()
     {
         ClearBackground(SKYBLUE);
 
-		drawScene(0);
+		timer += GetFrameTime();
+		if (timer >= 1.0f)
+		{
+			timer -= 1.0f;
+			playerPos++;
+		}
+		drawGround(playerPos);
+		drawTrees(playerPos);
     }
 }

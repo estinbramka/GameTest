@@ -9,7 +9,7 @@ namespace app {
 	}
 	void SystemConfig::update()
 	{
-		//UpdateCamera(this->camera, CAMERA_FREE);
+		UpdateCamera(this->camera, CAMERA_FREE);
 		if (IsKeyDown(KEY_LEFT_ALT) && IsKeyPressed(KEY_ENTER))
 		{
 			ToggleFullscreen();
